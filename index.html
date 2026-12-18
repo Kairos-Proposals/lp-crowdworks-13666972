@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos Proposal — 株式会社Fly コーポレートサイト制作提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=M+PLUS+1:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0A10;
+    --bg-sub: #16131F;
+    --gold: #FFC700;
+    --magenta: #FF2D6D;
+    --purple: #7B5CFF;
+    --text-main: #F5F3FF;
+    --text-sub: #AFA9C2;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight:400;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+
+  .jp-heavy{ font-family:"M PLUS 1", "Noto Sans JP", sans-serif; font-weight:900; }
+  .en-impact{ font-family:"Anton", sans-serif; letter-spacing:0.03em; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 24px; }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding: 120px 24px 80px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(123,92,255,0.35), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255,45,109,0.30), transparent 50%),
+      linear-gradient(180deg, #0B0A10 0%, #0F0D16 60%, #0B0A10 100%);
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background:
+      repeating-linear-gradient(
+        115deg,
+        rgba(255,199,0,0.04) 0px,
+        rgba(255,199,0,0.04) 2px,
+        transparent 2px,
+        transparent 90px
+      );
+    pointer-events:none;
+  }
+
+  .spotlight{
+    position:absolute;
+    top:-10%;
+    right:-5%;
+    width:60vw;
+    height:140%;
+    background: linear-gradient(200deg, rgba(255,199,0,0.10), transparent 60%);
+    transform: rotate(8deg);
+    pointer-events:none;
+  }
+
+  .hero-tag{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:0.25em;
+    color: var(--gold);
+    border:1px solid rgba(255,199,0,0.4);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+    background: rgba(255,199,0,0.05);
+    position:relative;
+    z-index:2;
+  }
+
+  .hero h1{
+    position:relative;
+    z-index:2;
+    font-size: clamp(38px, 7vw, 88px);
+    line-height:1.15;
+    color:#fff;
+    margin-bottom:22px;
+    max-width:900px;
+  }
+
+  .hero h1 span{
+    display:block;
+    background: linear-gradient(90deg, var(--gold), var(--magenta) 60%, var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero p.lead{
+    position:relative;
+    z-index:2;
+    font-size: clamp(14px,2.4vw,18px);
+    color: var(--text-sub);
+    max-width:620px;
+    margin-bottom:36px;
+  }
+
+  .hero .from{
+    position:relative;
+    z-index:2;
+    font-size:13px;
+    color: var(--text-sub);
+    border-left:3px solid var(--magenta);
+    padding-left:14px;
+  }
+
+  .hero .from b{ color:#fff; }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:36px;
+    left:24px;
+    font-size:11px;
+    letter-spacing:0.2em;
+    color: var(--text-sub);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .scroll-cue::after{
+    content:"";
+    width:1px; height:40px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    display:block;
+    animation: dropline 2s infinite;
+  }
+  @keyframes dropline{
+    0%{ transform:scaleY(0); transform-origin:top;}
+    50%{ transform:scaleY(1); transform-origin:top;}
+    51%{ transform-origin:bottom;}
+    100%{ transform:scaleY(0); transform-origin:bottom;}
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{ padding: 110px 0; position:relative; }
+  .section-label{
+    font-size:12px;
+    letter-spacing:0.3em;
+    color: var(--gold);
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-title{
+    font-size: clamp(26px, 4vw, 44px);
+    color:#fff;
+    margin-bottom:28px;
+    line-height:1.4;
+  }
+  .section-title em{
+    font-style:normal;
+    background: linear-gradient(90deg, var(--magenta), var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background: var(--bg-sub);
+    border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .understand-points{ list-style:none; }
+  .understand-points li{
+    padding:20px 0;
+    border-top:1px solid rgba(255,255,255,0.08);
+    color: var(--text-sub);
+    font-size:15px;
+  }
+  .understand-points li:last-child{ border-bottom:1px solid rgba(255,255,255,0.08); }
+  .understand-points li b{
+    display:block;
+    color:#fff;
+    font-size:17px;
+    margin-bottom:6px;
+  }
+  .understand-points li .num{
+    font-family:"Anton", sans-serif;
+    color: var(--gold);
+    font-size:13px;
+    margin-right:8px;
+  }
+
+  /* mock talent cards */
+  .mock-box{
+    background: linear-gradient(160deg, #1b1726, #110f18);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:28px;
+  }
+  .mock-box .mock-caption{
+    font-size:11px;
+    letter-spacing:0.2em;
+    color: var(--text-sub);
+    margin-bottom:18px;
+  }
+  .mock-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .mock-card{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    aspect-ratio: 3/4;
+    display:flex;
+    align-items:flex-end;
+    padding:16px;
+  }
+  .mock-card.c1{ background: linear-gradient(145deg, #FF2D6D, #7B5CFF 80%); }
+  .mock-card.c2{ background: linear-gradient(145deg, #FFC700, #FF2D6D 80%); }
+  .mock-card .silhouette{
+    position:absolute;
+    top:14%;
+    left:50%;
+    transform:translateX(-50%);
+    width:56%;
+    aspect-ratio:1/1.1;
+    border-radius:50% 50% 45% 45%;
+    background: rgba(0,0,0,0.25);
+  }
+  .mock-card .mc-copy{
+    position:relative;
+    z-index:2;
+    font-size:13px;
+    font-weight:900;
+    color:#fff;
+    text-shadow:0 2px 10px rgba(0,0,0,0.4);
+    line-height:1.4;
+  }
+  .mock-card .mc-copy small{
+    display:block;
+    font-size:9px;
+    font-weight:400;
+    opacity:0.85;
+    margin-top:4px;
+  }
+
+  @media(max-width:860px){
+    .understand-grid{ grid-template-columns:1fr; gap:40px; }
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+  }
+  .value-card{
+    background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:30px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .value-card::before{
+    content:attr(data-idx);
+    font-family:"Anton", sans-serif;
+    font-size:64px;
+    color:rgba(255,255,255,0.05);
+    position:absolute;
+    top:-6px; right:10px;
+    line-height:1;
+  }
+  .value-card h3{
+    font-size:19px;
+    color:#fff;
+    margin-bottom:12px;
+    position:relative;
+    z-index:1;
+  }
+  .value-card p{
+    font-size:14px;
+    color: var(--text-sub);
+    position:relative;
+    z-index:1;
+  }
+  .value-card .tag{
+    display:inline-block;
+    font-size:11px;
+    color: var(--gold);
+    letter-spacing:0.1em;
+    margin-bottom:10px;
+  }
+
+  @media(max-width:860px){
+    .value-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:560px){
+    .value-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule{
+    background: var(--bg-sub);
+    border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap:14px;
+    margin-top:50px;
+  }
+  .step{
+    position:relative;
+    padding:24px 18px;
+    background: rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    min-height:170px;
+  }
+  .step .step-no{
+    font-family:"Anton", sans-serif;
+    font-size:28px;
+    color: var(--magenta);
+    margin-bottom:10px;
+    display:block;
+  }
+  .step h4{ font-size:15px; color:#fff; margin-bottom:8px; }
+  .step p{ font-size:12.5px; color: var(--text-sub); }
+  .step-line{
+    position:absolute;
+    top:36px;
+    right:-14px;
+    width:14px;
+    height:1px;
+    background: rgba(255,255,255,0.2);
+  }
+  @media(max-width:900px){
+    .steps{ grid-template-columns: repeat(2, 1fr); }
+    .step-line{ display:none; }
+  }
+  @media(max-width:480px){
+    .steps{ grid-template-columns: 1fr; }
+  }
+
+  .budget-note{
+    margin-top:50px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    align-items:center;
+    justify-content:space-between;
+    background: linear-gradient(120deg, rgba(255,199,0,0.08), rgba(255,45,109,0.06));
+    border:1px solid rgba(255,199,0,0.25);
+    border-radius:16px;
+    padding:26px 30px;
+  }
+  .budget-note .price{
+    font-family:"Anton", sans-serif;
+    font-size:34px;
+    color: var(--gold);
+  }
+  .budget-note .price small{
+    font-family:"Noto Sans JP", sans-serif;
+    font-size:13px;
+    color: var(--text-sub);
+    display:block;
+    margin-top:4px;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    text-align:center;
+    padding: 140px 24px 120px;
+    position:relative;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(123,92,255,0.25), transparent 60%),
+      var(--bg);
+  }
+  .closing h2{
+    font-size: clamp(30px, 5.5vw, 56px);
+    color:#fff;
+    margin-bottom:20px;
+  }
+  .closing h2 span{
+    background: linear-gradient(90deg, var(--gold), var(--magenta));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .closing p{
+    color: var(--text-sub);
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:15px;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:18px 48px;
+    border-radius:999px;
+    background: linear-gradient(90deg, var(--magenta), var(--purple));
+    color:#fff;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.05em;
+    box-shadow: 0 10px 40px rgba(255,45,109,0.35);
+    transition: transform 0.25s ease;
+  }
+  .cta-btn:hover{ transform: translateY(-3px); }
+
+  .footer-mini{
+    margin-top:60px;
+    font-size:12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing:0.1em;
+  }
+
+  /* generic reveal spacing fix for mobile */
+  @media(max-width:620px){
+    section{ padding:80px 0; }
+    .hero{ padding-top:100px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="spotlight"></div>
+    <span class="hero-tag">PROPOSAL FOR 株式会社Fly</span>
+    <h1 class="jp-heavy">
+      ゆるく働く、を
+      <span>卒業させる</span>
+      サイトを。
+    </h1>
+    <p class="lead">
+      「稼ぎたい」「成り上がりたい」――本気の人材とタレントが交差する場所に、
+      本気のデザインが足りていない。Kairosが、そのギャップを埋めます。
+    </p>
+    <div class="from">
+      本提案書は、Web制作・システム開発チーム <b>Kairos</b> より、
+      コーポレートサイト制作案件に向けて作成したものです。
+    </div>
+    <div class="scroll-cue">SCROLL</div>
+  </section>
+
+  <!-- ===== UNDERSTANDING ===== -->
+  <section class="understand">
+    <div class="wrap">
+      <span class="section-label">01 / UNDERSTANDING</span>
+      <h2 class="section-title jp-heavy">
+        本気の人材は、<br><em>本気のサイト</em>にしか集まらない。
+      </h2>
+
+      <div class="understand-grid">
+        <ul class="understand-points">
+          <li>
+            <span class="num">01</span>
+            <b>「ゆるい」訴求は、求める人材を逃す</b>
+            ターゲットは成果と高収入を求める20〜30代。やさしいトーンではなく、
+            ビッグコピーと熱量で殴りにいくデザインが必要だと理解しています。
+          </li>
+          <li>
+            <span class="num">02</span>
+            <b>タレント2名を「主役」として見せる設計</b>
+            参考にされているグローバルパートナーズ様のメンバーページのように、
+            大きなコピー＋写真を軸にした構成。情報量より、インパクトを優先します。
+          </li>
+          <li>
+            <span class="num">03</span>
+            <b>ワイヤーも素材もゼロからのご相談</b>
+            ラフ案・文章・画像・サーバー/ドメインまで未定とのこと。
+            ヒアリングから一緒に方向性を固めるプロセスをご用意します。
+          </li>
+          <li>
+            <span class="num">04</span>
+            <b>採用情報・タレント紹介は、今後も更新される前提</b>
+            「更新しやすい構成」が求められているため、CMS導入の要否を
+            コスト・運用負荷の両面からご提案します。
+          </li>
+        </ul>
+
+        <div class="mock-box">
+          <div class="mock-caption">IMAGE SKETCH — タレント紹介ページ方向性（例）</div>
+          <div class="mock-cards">
+            <div class="mock-card c1">
+              <div class="silhouette"></div>
+              <div class="mc-copy">
+                底辺からでも、<br>頂点は獲れる。
+                <small>TALENT 01</small>
+              </div>
+            </div>
+            <div class="mock-card c2">
+              <div class="silhouette"></div>
+              <div class="mc-copy">
+                売れるまで、<br>辞めるな。
+                <small>TALENT 02</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUE ===== -->
+  <section>
+    <div class="wrap">
+      <span class="section-label">02 / WHAT KAIROS CAN DO</span>
+      <h2 class="section-title jp-heavy">
+        Kairosが提供できる<em>5</em>つの価値。
+      </h2>
+
+      <div class="value-grid">
+        <div class="value-card" data-idx="01">
+          <span class="tag">DESIGN</span>
+          <h3>ビッグコピー設計のデザイン</h3>
+          <p>
+            「勢いと熱量」を言葉とレイアウトで表現。タレント1人ずつの強いコピーを
+            大きく見せる、参考サイトのトーンを踏襲したビジュアル設計を行います。
+          </p>
+        </div>
+        <div class="value-card" data-idx="02">
+          <span class="tag">CODING</span>
+          <h3>全ページ レスポンシブ対応</h3>
+          <p>
+            トップ／会社紹介／事業内容／タレント紹介／採用情報／お問い合わせの
+            5〜6ページを、スマホでの閲覧比率が高い20〜30代に最適化して実装します。
+          </p>
+        </div>
+        <div class="value-card" data-idx="03">
+          <span class="tag">SEO</span>
+          <h3>採用・集客を見据えたSEO設計</h3>
+          <p>
+            「VTuber 事務所 採用」「高収入 タレント」など、応募者が検索する
+            キーワードを想定した構成・メタ情報・見出し設計をご提案します。
+          </p>
+        </div>
+        <div class="value-card" data-idx="04">
+          <span class="tag">CMS</span>
+          <h3>更新運用に応じたCMS提案</h3>
+          <p>
+            タレント紹介・採用情報の更新頻度を伺った上で、microCMS等の
+            軽量CMS導入が適切か、静的サイト＋簡易更新で十分かを費用面も含め判断します。
+          </p>
+        </div>
+        <div class="value-card" data-idx="05">
+          <span class="tag">PARTNER</span>
+          <h3>ゼロからの素材・文章ご相談</h3>
+          <p>
+            ワイヤー・ラフ案・画像・文章・サーバー/ドメインが未定とのことなので、
+            要件整理から公開までワンストップで伴走します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE ===== -->
+  <section class="schedule">
+    <div class="wrap">
+      <span class="section-label">03 / FLOW & SCHEDULE</span>
+      <h2 class="section-title jp-heavy">
+        進め方は、<em>5</em>ステップ。
+      </h2>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-no">01</span>
+          <h4>ヒアリング</h4>
+          <p>事業内容・タレント情報・採用要件・サーバー周りを整理します。</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <span class="step-no">02</span>
+          <h4>構成・ワイヤー</h4>
+          <p>6ページの構成案と、参考サイトを踏まえたトーン方向性を提示。</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <span class="step-no">03</span>
+          <h4>デザイン制作</h4>
+          <p>ビッグコピー軸のデザインカンプを作成し、1〜2回の調整を行います。</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <span class="step-no">04</span>
+          <h4>コーディング</h4>
+          <p>レスポンシブ実装・SEO設定・必要に応じてCMS組み込み。</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step">
+          <span class="step-no">05</span>
+          <h4>公開・納品</h4>
+          <p>表示確認・最終調整の上、公開。納期までにバッファを確保します。</p>
+        </div>
+      </div>
+
+      <div class="budget-note">
+        <div>
+          <div class="price">¥200,000 〜 ¥250,000<small>想定お見積りレンジ（デザイン・コーディング・レスポンシブ・SEO込み）</small></div>
+        </div>
+        <div style="max-width:320px; font-size:13px; color:var(--text-sub);">
+          CMS導入やページ数の増減により前後する可能性がございますが、
+          まずは頂いたご予算内での実現方法をご提案します。納期：2027年1月15日を目標に調整可能です。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section class="closing">
+    <span class="section-label" style="text-align:center;">04 / NEXT ACTION</span>
+    <h2 class="jp-heavy">まずは、<span>話を聞かせてください。</span></h2>
+    <p>
+      ワイヤーも素材も、これから一緒に作っていければと思います。
+      タレント様お二人の魅力を最大化する一枚のサイトを、Kairosと作りませんか。
+    </p>
+    <a href="#" class="cta-btn">提案について相談する</a>
+    <div class="footer-mini">Kairos — Web制作・システム開発チーム</div>
+  </section>
+
+</body>
+</html>
